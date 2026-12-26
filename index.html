@@ -1,23 +1,86 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>직접 만들면서 남기는 기록</title>
-  <meta name="description" content="직접 만들고 고민한 과정을 담백하게 남기는 블로그입니다.">
-  <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; background: #f8f7f3; color: #20201d; line-height: 1.75; }
-    main { max-width: 720px; margin: 0 auto; padding: 72px 24px; }
-    h1 { font-size: 28px; margin: 0 0 12px; letter-spacing: -0.02em; }
-    p { color: #525048; margin: 0 0 12px; }
-    .meta { font-size: 13px; color: #848177; margin-top: 28px; }
-  </style>
+  <meta name="description" content="도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.">
+  <link rel="canonical" href="https://dante6327.github.io/blog/">
+  <link rel="alternate" type="application/rss+xml" title="직접 만들면서 남기는 기록" href="https://dante6327.github.io/blog/rss.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="직접 만들면서 남기는 기록">
+  <meta property="og:description" content="도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.">
+  <meta property="og:url" content="https://dante6327.github.io/blog/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "직접 만들면서 남기는 기록",
+  "description": "도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.",
+  "url": "https://dante6327.github.io/blog/",
+  "inLanguage": "ko"
+}</script>
 </head>
 <body>
-  <main>
-    <h1>직접 만들면서 남기는 기록</h1>
-    <p>곧 첫 글이 올라올 예정입니다.</p>
-    <p class="meta">백오피스에서 발행하면 이 주소에 글이 자동으로 반영됩니다.</p>
-  </main>
+  <div class="wrap">
+    <header class="site-head">
+      <h1>직접 만들면서 남기는 기록</h1>
+      <p>도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.</p>
+      <nav class="cat-bar" aria-label="폴더 필터"><button type="button" class="cat-btn active" data-cat="all" aria-pressed="true">전체 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="회사" aria-pressed="false">회사 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="사이드 프로젝트" aria-pressed="false">사이드 프로젝트 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="고민 메모" aria-pressed="false">고민 메모 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="만든 이야기" aria-pressed="false">만든 이야기 <span class="cat-cnt">0</span></button></nav>
+    </header>
+    <main class="post-list">
+  <section class="empty-card">
+    <h2>첫 글을 준비하고 있습니다</h2>
+    <p>백오피스에서 글을 발행하면 이 자리에 폴더별로 정리되어 자동으로 올라옵니다.</p>
+  </section>
+    </main>
+    <footer class="site-foot">
+      <a href="./rss.xml">RSS</a> · <a href="./sitemap.xml">Sitemap</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.post-card'));
+      var emptyMsg = document.getElementById('emptyFilterMsg');
+      if (!btns.length) return;
+      function applyFilter(cat, pushHash) {
+        var matchedBtn = btns.find(function (b) { return b.dataset.cat === cat; }) || btns[0];
+        var target = matchedBtn.dataset.cat;
+        btns.forEach(function (b) {
+          var on = b === matchedBtn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var visible = 0;
+        cards.forEach(function (c) {
+          var show = target === 'all' || c.dataset.cat === target;
+          c.style.display = show ? 'block' : 'none';
+          if (show) visible++;
+        });
+        if (emptyMsg) emptyMsg.hidden = visible > 0 || cards.length === 0;
+        if (pushHash) {
+          var nextHash = target === 'all' ? '' : '#folder=' + encodeURIComponent(target);
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
+          }
+        }
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () { applyFilter(btn.dataset.cat, true); });
+      });
+      function syncFromHash() {
+        var h = window.location.hash || '';
+        if (h.indexOf('#folder=') === 0) {
+          applyFilter(decodeURIComponent(h.slice('#folder='.length)), false);
+        } else {
+          applyFilter('all', false);
+        }
+      }
+      window.addEventListener('hashchange', syncFromHash);
+      syncFromHash();
+    })();
+  </script>
 </body>
 </html>
