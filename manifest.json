@@ -1,6 +1,6 @@
 ﻿{
-  "revision": 1,
-  "generatedAtUtc": "2026-12-26T17:54:21.121143Z",
+  "revision": 2,
+  "generatedAtUtc": "2026-12-27T06:55:07.408446Z",
   "baseUrl": "https://dante6327.github.io/blog",
   "siteTitle": "직접 만들면서 남기는 기록",
   "postCount": 0,
@@ -13,8 +13,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "e42f459bd1fa25823b610a84e761234ea4bea16aa6995bd0e29ff956f10f29c6",
-      "bytes": 4429
+      "sha256": "f1cf89efdc93a9b57fc0bb1f303875f5862d387c78dea6908b12a2f9c9f60a12",
+      "bytes": 7342
     },
     {
       "path": "robots.txt",
@@ -23,18 +23,18 @@
     },
     {
       "path": "rss.xml",
-      "sha256": "e4dd45e8cee54bac65c7116394f15cccc6970837f64ba1f1e56fcb3cdbecf5e0",
+      "sha256": "60a6162d3ae5e629fa75125b5e84940b5bf2eb4eb197355000cfd116d97592e4",
       "bytes": 393
     },
     {
       "path": "sitemap.xml",
-      "sha256": "cf62b9e9888c65b3c48405c38597dd977acf20fc2e3df0574a03eff35ea607d2",
+      "sha256": "9945c6161167bf4906e43cb54d2dd157a5b509323a33078b614f9f17346d8513",
       "bytes": 200
     },
     {
       "path": "styles.css",
-      "sha256": "14c71e957dbde8ddb126da7d33dcf73c373c3a1a3c282fcae0f85ef887b5e2c0",
-      "bytes": 4715
+      "sha256": "350c7dceaa4278089fa109e2ddf53464837383423dfab59ec9e489acc9c66fb5",
+      "bytes": 8241
     }
   ]
 }

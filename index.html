@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,13 @@
   <meta property="og:description" content="도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.">
   <meta property="og:url" content="https://dante6327.github.io/blog/">
   <meta name="twitter:card" content="summary">
+  <script>
+  (function () {
+    var saved = localStorage.getItem('dante-blog-theme');
+    var theme = (saved === 'dark' || saved === 'paper') ? saved : 'paper';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -23,12 +30,26 @@
 }</script>
 </head>
 <body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="./" class="site-brand">직접 만들면서 남기는 기록</a>
+      <div class="site-nav-actions">
+        <a href="https://dante6327.github.io" target="_blank" rel="noopener" class="nav-pill">이력서 · 포트폴리오 ↗</a>
+        <button type="button" class="nav-pill" id="searchToggleBtn" aria-expanded="false">⌕ 검색</button>
+        <button type="button" class="nav-pill" id="themeToggleBtn" aria-pressed="false">☾ 다크</button>
+      </div>
+    </div>
+  </header>
+
   <div class="wrap">
-    <header class="site-head">
-      <h1>직접 만들면서 남기는 기록</h1>
+    <section class="site-head">
+      <h1>만들고 고민한 흔적을 담백하게 적습니다</h1>
       <p>도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.</p>
+      <div class="search-bar" id="searchBar" hidden>
+        <input type="search" class="search-input" id="searchInput" placeholder="제목이나 내용, 폴더로 글 찾기" aria-label="글 검색">
+      </div>
       <nav class="cat-bar" aria-label="폴더 필터"><button type="button" class="cat-btn active" data-cat="all" aria-pressed="true">전체 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="회사" aria-pressed="false">회사 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="사이드 프로젝트" aria-pressed="false">사이드 프로젝트 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="고민 메모" aria-pressed="false">고민 메모 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="만든 이야기" aria-pressed="false">만든 이야기 <span class="cat-cnt">0</span></button></nav>
-    </header>
+    </section>
     <main class="post-list">
   <section class="empty-card">
     <h2>첫 글을 준비하고 있습니다</h2>
@@ -36,37 +57,84 @@
   </section>
     </main>
     <footer class="site-foot">
-      <a href="./rss.xml">RSS</a> · <a href="./sitemap.xml">Sitemap</a>
+      <span>직접 만들면서 남기는 기록</span>
+      <span><a href="./rss.xml">RSS</a> · <a href="./sitemap.xml">Sitemap</a> · <a href="https://dante6327.github.io" target="_blank" rel="noopener">이력서 ↗</a></span>
     </footer>
   </div>
+
   <script>
+    (function () {
+  var btn = document.getElementById('themeToggleBtn');
+  if (!btn) return;
+  function sync() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 종이 톤' : '☾ 다크';
+    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'paper' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('dante-blog-theme', next);
+    sync();
+  });
+})();
     (function () {
       var btns = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.post-card'));
       var emptyMsg = document.getElementById('emptyFilterMsg');
-      if (!btns.length) return;
+      var searchBtn = document.getElementById('searchToggleBtn');
+      var searchBar = document.getElementById('searchBar');
+      var searchInput = document.getElementById('searchInput');
+      var currentCat = 'all';
+      var query = '';
+
+      function renderVisible() {
+        var visible = 0;
+        var q = query.trim().toLowerCase();
+        cards.forEach(function (c) {
+          var catOk = currentCat === 'all' || c.dataset.cat === currentCat;
+          var qOk = !q || (c.dataset.search || '').indexOf(q) !== -1;
+          var show = catOk && qOk;
+          c.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (emptyMsg) emptyMsg.hidden = visible > 0 || cards.length === 0;
+      }
+
       function applyFilter(cat, pushHash) {
         var matchedBtn = btns.find(function (b) { return b.dataset.cat === cat; }) || btns[0];
-        var target = matchedBtn.dataset.cat;
+        currentCat = matchedBtn ? matchedBtn.dataset.cat : 'all';
         btns.forEach(function (b) {
           var on = b === matchedBtn;
           b.classList.toggle('active', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        var visible = 0;
-        cards.forEach(function (c) {
-          var show = target === 'all' || c.dataset.cat === target;
-          c.style.display = show ? 'block' : 'none';
-          if (show) visible++;
-        });
-        if (emptyMsg) emptyMsg.hidden = visible > 0 || cards.length === 0;
+        renderVisible();
         if (pushHash) {
-          var nextHash = target === 'all' ? '' : '#folder=' + encodeURIComponent(target);
+          var nextHash = currentCat === 'all' ? '' : '#folder=' + encodeURIComponent(currentCat);
           if (window.location.hash !== nextHash) {
             history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
           }
         }
       }
+
+      if (searchBtn && searchBar && searchInput) {
+        searchBtn.addEventListener('click', function () {
+          var open = searchBar.hidden;
+          searchBar.hidden = !open;
+          searchBtn.classList.toggle('on', open);
+          searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) searchInput.focus();
+          else { query = ''; searchInput.value = ''; renderVisible(); }
+        });
+        searchInput.addEventListener('input', function () {
+          query = searchInput.value || '';
+          renderVisible();
+        });
+      }
+
       btns.forEach(function (btn) {
         btn.addEventListener('click', function () { applyFilter(btn.dataset.cat, true); });
       });
