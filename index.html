@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>직접 만들면서 남기는 기록</title>
-  <meta name="description" content="도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.">
+  <title>dante.log</title>
+  <meta name="description" content="개발하다 막힌 거랑 만들어 본 것들 적어 둡니다.">
   <link rel="canonical" href="https://dante6327.github.io/blog/">
-  <link rel="alternate" type="application/rss+xml" title="직접 만들면서 남기는 기록" href="https://dante6327.github.io/blog/rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="dante.log" href="https://dante6327.github.io/blog/rss.xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="직접 만들면서 남기는 기록">
-  <meta property="og:description" content="도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.">
+  <meta property="og:title" content="dante.log">
+  <meta property="og:description" content="개발하다 막힌 거랑 만들어 본 것들 적어 둡니다.">
   <meta property="og:url" content="https://dante6327.github.io/blog/">
   <meta name="twitter:card" content="summary">
   <script>
@@ -23,8 +23,8 @@
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "직접 만들면서 남기는 기록",
-  "description": "도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.",
+  "name": "dante.log",
+  "description": "개발하다 막힌 거랑 만들어 본 것들 적어 둡니다.",
   "url": "https://dante6327.github.io/blog/",
   "inLanguage": "ko"
 }</script>
@@ -32,33 +32,58 @@
 <body>
   <header class="site-nav">
     <div class="site-nav-inner">
-      <a href="./" class="site-brand">직접 만들면서 남기는 기록</a>
+      <a href="./" class="site-brand">dante.log</a>
       <div class="site-nav-actions">
-        <a href="https://dante6327.github.io" target="_blank" rel="noopener" class="nav-pill">이력서 · 포트폴리오 ↗</a>
-        <button type="button" class="nav-pill" id="searchToggleBtn" aria-expanded="false">⌕ 검색</button>
         <button type="button" class="nav-pill" id="themeToggleBtn" aria-pressed="false">☾ 다크</button>
       </div>
     </div>
   </header>
 
-  <div class="wrap">
-    <section class="site-head">
-      <h1>만들고 고민한 흔적을 담백하게 적습니다</h1>
-      <p>도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.</p>
-      <div class="search-bar" id="searchBar" hidden>
-        <input type="search" class="search-input" id="searchInput" placeholder="제목이나 내용, 폴더로 글 찾기" aria-label="글 검색">
-      </div>
-      <nav class="cat-bar" aria-label="폴더 필터"><button type="button" class="cat-btn active" data-cat="all" aria-pressed="true">전체 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="회사" aria-pressed="false">회사 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="사이드 프로젝트" aria-pressed="false">사이드 프로젝트 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="고민 메모" aria-pressed="false">고민 메모 <span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="만든 이야기" aria-pressed="false">만든 이야기 <span class="cat-cnt">0</span></button></nav>
-    </section>
-    <main class="post-list">
+  <div class="wrap wrap-home">
+    <div class="home-grid">
+      <aside class="home-aside" aria-label="블로그 탐색">
+        <section class="profile-card">
+          <div class="profile-avatar">D</div>
+          <h2 class="profile-name">dante.log</h2>
+          <p class="profile-bio">개발하다 막힌 거랑 만들어 본 것들 적어 둡니다.</p>
+          <div class="profile-links"><a href="https://github.com/Dante6327" target="_blank" rel="noopener">GitHub ↗</a><a href="./rss.xml">RSS</a></div>
+        </section>
+
+        <section class="aside-block">
+          <h3>폴더</h3>
+          <nav class="cat-bar" aria-label="폴더 필터"><button type="button" class="cat-btn active" data-cat="all" aria-pressed="true"><span>전체 글</span><span class="cat-cnt">0</span></button><button type="button" class="cat-btn" data-cat="바이브 코딩 - 이력서편" aria-pressed="false"><span>바이브 코딩 - 이력서편</span><span class="cat-cnt">0</span></button></nav>
+        </section>
+
+        
+      </aside>
+
+      <main class="home-main">
+        <div class="list-head">
+          <div>
+            <h1 id="listHeading">전체 글</h1>
+            <div class="meta" id="listCount">총 0편</div>
+          </div>
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8.8" cy="8.8" r="5.6" />
+              <path d="M13 13 L17.2 17.2" />
+            </svg>
+            <input type="search" class="search-input" id="searchInput" placeholder="제목이나 내용 검색" aria-label="글 검색">
+          </div>
+        </div>
+
+        <div class="post-list">
   <section class="empty-card">
     <h2>첫 글을 준비하고 있습니다</h2>
-    <p>백오피스에서 글을 발행하면 이 자리에 폴더별로 정리되어 자동으로 올라옵니다.</p>
+    <p>백오피스에서 글을 발행하면 이 자리에 폴더별로 정리되어 올라옵니다.</p>
   </section>
-    </main>
+        </div>
+      </main>
+    </div>
+
     <footer class="site-foot">
-      <span>직접 만들면서 남기는 기록</span>
-      <span><a href="./rss.xml">RSS</a> · <a href="./sitemap.xml">Sitemap</a> · <a href="https://dante6327.github.io" target="_blank" rel="noopener">이력서 ↗</a></span>
+      <span>dante.log</span>
+      <span><a href="./rss.xml">RSS</a> · <a href="./sitemap.xml">Sitemap</a></span>
     </footer>
   </div>
 
@@ -82,12 +107,14 @@
 })();
     (function () {
       var btns = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
+      var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.post-card'));
       var emptyMsg = document.getElementById('emptyFilterMsg');
-      var searchBtn = document.getElementById('searchToggleBtn');
-      var searchBar = document.getElementById('searchBar');
       var searchInput = document.getElementById('searchInput');
+      var listHeading = document.getElementById('listHeading');
+      var listCount = document.getElementById('listCount');
       var currentCat = 'all';
+      var currentTag = '';
       var query = '';
 
       function renderVisible() {
@@ -95,22 +122,30 @@
         var q = query.trim().toLowerCase();
         cards.forEach(function (c) {
           var catOk = currentCat === 'all' || c.dataset.cat === currentCat;
+          var tags = (c.dataset.tags || '').split('|').filter(Boolean);
+          var tagOk = !currentTag || tags.indexOf(currentTag) !== -1;
           var qOk = !q || (c.dataset.search || '').indexOf(q) !== -1;
-          var show = catOk && qOk;
+          var show = catOk && tagOk && qOk;
           c.style.display = show ? '' : 'none';
           if (show) visible++;
         });
+        if (listHeading) {
+          listHeading.textContent = currentTag ? ('#' + currentTag) : (currentCat === 'all' ? '전체 글' : currentCat);
+        }
+        if (listCount) listCount.textContent = '총 ' + visible + '편';
         if (emptyMsg) emptyMsg.hidden = visible > 0 || cards.length === 0;
       }
 
       function applyFilter(cat, pushHash) {
         var matchedBtn = btns.find(function (b) { return b.dataset.cat === cat; }) || btns[0];
         currentCat = matchedBtn ? matchedBtn.dataset.cat : 'all';
+        currentTag = '';
         btns.forEach(function (b) {
           var on = b === matchedBtn;
           b.classList.toggle('active', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        tagBtns.forEach(function (b) { b.classList.remove('active'); });
         renderVisible();
         if (pushHash) {
           var nextHash = currentCat === 'all' ? '' : '#folder=' + encodeURIComponent(currentCat);
@@ -120,15 +155,7 @@
         }
       }
 
-      if (searchBtn && searchBar && searchInput) {
-        searchBtn.addEventListener('click', function () {
-          var open = searchBar.hidden;
-          searchBar.hidden = !open;
-          searchBtn.classList.toggle('on', open);
-          searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          if (open) searchInput.focus();
-          else { query = ''; searchInput.value = ''; renderVisible(); }
-        });
+      if (searchInput) {
         searchInput.addEventListener('input', function () {
           query = searchInput.value || '';
           renderVisible();
@@ -138,6 +165,14 @@
       btns.forEach(function (btn) {
         btn.addEventListener('click', function () { applyFilter(btn.dataset.cat, true); });
       });
+      tagBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentTag = currentTag === btn.dataset.tag ? '' : btn.dataset.tag;
+          tagBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.tag === currentTag); });
+          renderVisible();
+        });
+      });
+
       function syncFromHash() {
         var h = window.location.hash || '';
         if (h.indexOf('#folder=') === 0) {

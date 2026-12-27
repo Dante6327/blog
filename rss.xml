@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-  <title>직접 만들면서 남기는 기록</title>
+  <title>dante.log</title>
   <link>https://dante6327.github.io/blog/</link>
-  <description>도구를 만들다 고민한 흔적과 과정을 짧고 담백하게 적습니다.</description>
+  <description>개발하다 막힌 거랑 만들어 본 것들 적어 둡니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 27 Dec 2026 06:55:07 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 07:16:51 GMT</lastBuildDate>
 </channel></rss>
