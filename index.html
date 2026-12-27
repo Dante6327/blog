@@ -34,7 +34,7 @@
     <div class="site-nav-inner">
       <a href="./" class="site-brand">dante.log</a>
       <div class="site-nav-actions">
-        <button type="button" class="nav-pill" id="themeToggleBtn" aria-pressed="false">☾ 다크</button>
+        <button type="button" class="nav-pill" id="themeToggleBtn" aria-pressed="false">☾ 어둡게</button>
       </div>
     </div>
   </header>
@@ -93,7 +93,7 @@
   if (!btn) return;
   function sync() {
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    btn.textContent = isDark ? '☀ 종이 톤' : '☾ 다크';
+    btn.textContent = isDark ? '☀ 밝게' : '☾ 어둡게';
     btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
   }
   sync();
