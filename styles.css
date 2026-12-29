@@ -27,6 +27,7 @@
   --strong: #ffffff;
 }
 * { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -92,6 +93,7 @@ body {
   align-items: start;
 }
 .home-aside {
+  min-width: 0;
   position: sticky;
   top: 24px;
   display: flex;
