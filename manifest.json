@@ -1,6 +1,6 @@
 ﻿{
-  "revision": 9,
-  "generatedAtUtc": "2026-12-29T07:57:56.106847Z",
+  "revision": 10,
+  "generatedAtUtc": "2026-12-29T08:10:43.936363Z",
   "baseUrl": "https://dante6327.github.io/blog",
   "siteTitle": "dante.log",
   "postCount": 1,
@@ -28,8 +28,8 @@
     },
     {
       "path": "posts/1/index.html",
-      "sha256": "9a664895495f68526da434a690f7873e85d391796e56f3e48db2c6dcdf817ccb",
-      "bytes": 19819
+      "sha256": "6ed23bc7a79149d19c4001f30dd06cec9ab16600bc8ab03394700be9efa015fb",
+      "bytes": 20956
     },
     {
       "path": "robots.txt",
@@ -38,7 +38,7 @@
     },
     {
       "path": "rss.xml",
-      "sha256": "df539556b5f503f331898f89efddb6cb2d486eaeae48f6ac178f7ac0082f3597",
+      "sha256": "f604e2bf4280b3d49819645a95310d2b72a13e607e716d9f845be57759979840",
       "bytes": 740
     },
     {
