@@ -1,6 +1,6 @@
 ﻿{
-  "revision": 13,
-  "generatedAtUtc": "2026-12-29T09:33:03.895316Z",
+  "revision": 14,
+  "generatedAtUtc": "2026-12-29T09:33:29.385989Z",
   "baseUrl": "https://dante6327.github.io/blog",
   "siteTitle": "dante.log",
   "postCount": 1,
@@ -38,7 +38,7 @@
     },
     {
       "path": "rss.xml",
-      "sha256": "471286c0ca4d0967376896e16771689a5d04e1fc6cc3ade820ed0f2d5ef386e0",
+      "sha256": "08fdad1cf7a73168422a95f4148263e904c41a23a6e2c80fb5eca5620693f2f3",
       "bytes": 740
     },
     {
