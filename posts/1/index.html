@@ -1,0 +1,238 @@
+﻿<!doctype html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이력서 정리하다 개인 블로그까지 만든 이야기 | dante.log</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d5d8f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='17' font-weight='800' fill='%23ffffff'%3ED%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="근데 이제 백오피스를 곁들인">
+  <link rel="canonical" href="https://dante6327.github.io/blog/posts/1/">
+  <link rel="alternate" type="application/rss+xml" title="dante.log" href="https://dante6327.github.io/blog/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="이력서 정리하다 개인 블로그까지 만든 이야기">
+  <meta property="og:description" content="근데 이제 백오피스를 곁들인">
+  <meta property="og:url" content="https://dante6327.github.io/blog/posts/1/">
+  <meta property="og:image" content="https://dante6327.github.io/blog/assets/images/20261229074850-8fc2a982.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+  (function () {
+    var saved = localStorage.getItem('dante-blog-theme');
+    var theme = (saved === 'dark' || saved === 'paper') ? saved : 'paper';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "이력서 정리하다 개인 블로그까지 만든 이야기",
+  "description": "근데 이제 백오피스를 곁들인",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-29",
+  "inLanguage": "ko",
+  "url": "https://dante6327.github.io/blog/posts/1/",
+  "mainEntityOfPage": "https://dante6327.github.io/blog/posts/1/",
+  "image": "https://dante6327.github.io/blog/assets/images/20261229074850-8fc2a982.webp"
+}</script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../../" class="site-brand">dante.log</a>
+      <div class="site-nav-actions">
+        <button type="button" class="nav-pill" id="themeToggleBtn" aria-pressed="false">☾ 어둡게</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap wrap-wide">
+    <div class="detail-grid has-toc">
+      <main class="detail-main">
+        <nav class="top-nav"><a href="../../">← 글 목록으로</a></nav>
+        <article class="article">
+          <div class="meta"><span class="meta-date">2026-12-26</span><span>·</span><span class="cat-pill">바이브 코딩 기록</span><span>·</span><span>약 6분</span></div>
+          <h1>이력서 정리하다 개인 블로그까지 만든 이야기</h1>
+          <p class="lead">근데 이제 백오피스를 곁들인</p>
+          <details class="mobile-toc"><summary>이 글의 목차 (2)</summary><nav><a href="#sec-1" class="toc-link active">그래서 어떻게 만들까?</a><a href="#sec-2" class="toc-link">처음 만든 이력서 백오피스 구조</a></nav></details>
+          <div class="content">
+<p>어느덧 연말이 되어 매년 연례행사처럼 해왔던 이력서를 업데이트 했습니다.<br>올 한 해 개발한 내용과 무엇을 어떻게 왜 했는지 돌아보며, 겸사겸사 이력서와 경력기술서, 포트폴리오도 함께 정리했습니다.</p>
+<p>기존에는 그저 채용 사이트 양식의 이력서를 업데이트해왔는데요, 채용 사이트가 너무 많은 데다 연에 한 번 업데이트하다 보니 계정을 까먹는 일도 많았습니다.</p>
+<p>제일 문제는 작년에 작성한 내용이 오늘 보면 맘에 들지 않다는 것이었죠.<br>아무튼 각기 다양한 양식의 이력서를 보다보니 나만의 이력 보관소(?) 같은 것이 필요했습니다.<br>더욱이 AI가 일정한 포멧팅으로 정리를 해주면 얼마나 좋을까? 하는 생각에<br>&quot;AI를 활용한 이력서 백오피스 구축기&quot;가 시작되었습니다.</p>
+<h2 id="sec-1">그래서 어떻게 만들까?</h2>
+<p>먼저 저는 집에 맥미니가 한 대 있고 이를 서버로 사용중이었습니다. (M4, 24GB)<br>80, 443 등 포트포워딩을 해놓고 백엔드 어플리케이션을 두어 사용하고자 했으나 요새 AI가 발전함에 따라 털릴까봐 매우 무서워지더군요..</p>
+<p>그래서 외부 통신 없이 백오피스에서 이력서를 발행하면 GitHub 정적 페이지에 배포하는 스크립트를 돌려, 아예 API 연동 없이 정적인 데이터로만 보이도록 했습니다.<br>(언젠가 외부에서의 호출이 필요해지면 다시 개방해야겠죠)</p>
+<div class="ba-text-wrap">
+  <div class="ba-text-grid">
+    <div class="ba-text-box">
+      <span class="ba-tag before">BEFORE · 포트포워딩 방식</span>
+      <ul><li>집 공유기에서 80&#183;443 포트를 열어 맥미니로 직접 연결</li><li>외부 방문자가 맥미니 백엔드 API를 바로 호출하는 구조</li><li>집 서버가 외부에 열려 있어 보안 부담이 큼</li></ul>
+    </div>
+    <div class="ba-text-box after">
+      <span class="ba-tag after">AFTER · 사설망 + 정적 배포</span>
+      <ul><li>외부 포트를 전부 닫고 사설망(Tailscale)으로만 맥미니에 접속</li><li>맥미니는 백오피스 관리와 정적 파일 생성만 담당</li><li>발행 시 GitHub Pages에 정적 HTML만 올려 API 없이 공개</li></ul>
+    </div>
+  </div>
+  <p class="ba-text-cap">외부 노출을 아예 없애고 맥미니는 작업실로만 쓰는 구조로 바꿨습니다.</p>
+</div>
+<div class="diag-card" data-diag-card><div class="diag-card-title"><span>맥미니 홈서버 활용 구조</span><span class="diag-card-hint">박스를 누르면 설명이 바뀝니다</span></div><div class="diag-arch-rows"><div class="diag-arch-row"><button type="button" class="diag-node-btn active" data-diag-node data-dtitle="개인 기기 (맥북&#183;PC)" data-ddesc="집 밖에서도 사설망을 통해서만 맥미니 백오피스에 들어옵니다. 공유기 외부 포트는 열어 두지 않습니다."><span class="diag-node-grp">접속</span><span class="diag-node-name">개인 기기 (맥북&#183;PC)</span><span class="diag-node-sub">사설망으로만 연결</span></button></div><div class="diag-arch-arrow" aria-hidden="true">↓</div><div class="diag-arch-row"><button type="button" class="diag-node-btn" data-diag-node data-dtitle="맥미니 (M4 &#183; 24GB)" data-ddesc="백오피스 웹 앱을 상시 띄워 두고 데이터 저장, 문서 정리, 정적 파일 생성을 맥미니 안에서 처리합니다."><span class="diag-node-grp">집 홈서버</span><span class="diag-node-name">맥미니 (M4 &#183; 24GB)</span><span class="diag-node-sub">백오피스 &#183; DB &#183; AI 실행</span></button><button type="button" class="diag-node-btn" data-diag-node data-dtitle="Google Drive" data-ddesc="원본 파일과 시각 자료는 비공개 드라이브에 따로 백업해 두고 외부에는 공개하지 않습니다."><span class="diag-node-grp">외부 백업</span><span class="diag-node-name">Google Drive</span><span class="diag-node-sub">원본 자료 비공개 보관</span></button></div><div class="diag-arch-arrow" aria-hidden="true">↓</div><div class="diag-arch-row"><button type="button" class="diag-node-btn" data-diag-node data-dtitle="GitHub Pages" data-ddesc="발행 버튼을 누르면 정적 파일만 뽑아 GitHub에 올립니다. 방문자는 공개 정적 페이지만 보므로 집 서버가 노출되지 않습니다."><span class="diag-node-grp">외부 공개</span><span class="diag-node-name">GitHub Pages</span><span class="diag-node-sub">정적 HTML만 배포</span></button></div></div><div class="diag-explain" data-diag-explain><strong>개인 기기 (맥북&#183;PC)</strong>집 밖에서도 사설망을 통해서만 맥미니 백오피스에 들어옵니다. 공유기 외부 포트는 열어 두지 않습니다.</div></div>
+<h2 id="sec-2">처음 만든 이력서 백오피스 구조</h2>
+<p>처음에는 이력서와 경력기술서, 포트폴리오를 한곳에서 관리하는 데에만 집중해서 만들었습니다. 그리고 프로젝트 ⊃ 경력기술서 ⊃ 포트폴리오 이런 포함관계를 만들고자 했죠.</p>
+<blockquote>&quot;프로젝트 풀을 쭉 등록해놓고 채용 공고 링크를 갖다 넣으면 AI가 JD를 분석해, 프로젝트 / 경력기술서 / 포트폴리오를 선별해 초안을 만든다&quot;</blockquote>
+<p>이것이 제가 백오피스를 구축하면서 목표했던 바였습니다.<br>(세부적인 시스템 구조는 별도 포스팅할 계획입니다.)</p>
+<div class="diag-card" data-diag-card><div class="diag-card-title"><span>처음 만든 이력서 백오피스 구조</span><span class="diag-card-hint">박스를 누르면 설명이 바뀝니다</span></div><div class="diag-arch-rows"><div class="diag-arch-row"><button type="button" class="diag-node-btn active" data-diag-node data-dtitle="프로젝트 풀 (SQLite)" data-ddesc="채용 사이트마다 흩어져 있던 이력과 프로젝트 수치, 설계 배경을 하나의 DB에 모아 두었습니다."><span class="diag-node-grp">원본 보관</span><span class="diag-node-name">프로젝트 풀 (SQLite)</span><span class="diag-node-sub">경력&#183;성과 수치를 한곳에 저장</span></button></div><div class="diag-arch-arrow" aria-hidden="true">↓</div><div class="diag-arch-row"><button type="button" class="diag-node-btn" data-diag-node data-dtitle="AI 초안 &#183; 다듬기" data-ddesc="프로젝트 메모를 AI가 이력서와 경력기술서 형식에 맞게 다듬어 주고, 마음에 드는 문장만 골라 반영합니다."><span class="diag-node-grp">문장 정리</span><span class="diag-node-name">AI 초안 &#183; 다듬기</span><span class="diag-node-sub">메모를 이력서 문장으로 정리</span></button><button type="button" class="diag-node-btn" data-diag-node data-dtitle="지원공고별 조합" data-ddesc="지원하는 공고에 맞춰 어떤 프로젝트를 넣을지 고르고, 문서별 포함 여부를 체크로 조절합니다."><span class="diag-node-grp">맞춤 선택</span><span class="diag-node-name">지원공고별 조합</span><span class="diag-node-sub">필요한 프로젝트만 체크</span></button></div><div class="diag-arch-arrow" aria-hidden="true">↓</div><div class="diag-arch-row"><button type="button" class="diag-node-btn" data-diag-node data-dtitle="이력서 &#183; 경력기술서 PDF" data-ddesc="고른 프로젝트로 PDF를 바로 뽑고, 페이지가 어정쩡하게 잘리지 않게 분량을 맞춥니다."><span class="diag-node-grp">문서 출력</span><span class="diag-node-name">이력서 &#183; 경력기술서 PDF</span><span class="diag-node-sub">쪽 맞춤 자동 생성</span></button><button type="button" class="diag-node-btn" data-diag-node data-dtitle="포트폴리오 정적 페이지" data-ddesc="같은 데이터를 바탕으로 정적 HTML을 만들어 GitHub Pages로 바로 올립니다."><span class="diag-node-grp">웹 공개</span><span class="diag-node-name">포트폴리오 정적 페이지</span><span class="diag-node-sub">GitHub Pages 자동 발행</span></button></div></div><div class="diag-explain" data-diag-explain><strong>프로젝트 풀 (SQLite)</strong>채용 사이트마다 흩어져 있던 이력과 프로젝트 수치, 설계 배경을 하나의 DB에 모아 두었습니다.</div></div>
+<hr>
+<p>사실 저는 이력서 쓰는 요령이 부족해 매번 많은 시간을 투자해왔습니다.<br>그리고 여러 레퍼런스를 찾아보니 특히 개발자는 문제 해결을 어떻게 해왔는가에 대한 부분이 제일 가점이 되는 것 같더군요.</p>
+<p>그리하여</p>
+<ul>
+  <li>왜 이 프로젝트를 시작했는가?</li>
+  <li>어떻게 해결했는가?</li>
+  <li>그래서 얼마나 좋아졌는가?</li>
+  <li>혼자 했는가? 협업으로 했는가?</li>
+</ul>
+<p>정도를 주저리 주저리 쓰면 AI가 첨삭 후 포멧팅에 맞춰 초안을 작성해주도록 했습니다.</p>
+<figure class="post-figure"><img src="../../assets/images/20261229074850-8fc2a982.webp" alt="메모하듯 적으면 AI가 이력서&#183;경력기술서&#183;포트폴리오 형식으로 정리해 주는 등록 화면" loading="lazy"><figcaption>메모하듯 적으면 AI가 이력서&#183;경력기술서&#183;포트폴리오 형식으로 정리해 주는 등록 화면</figcaption></figure>
+<p>그리하여 프로젝트 풀이 쌓이면 이를 활용해 PDF 버전과 웹 프론트 버전에 바로 적용될 수 있게 하고자 합니다.</p>
+<p>(프로젝트 풀이 쌓인 화면)</p>
+<figure class="post-figure"><img src="../../assets/images/20261229073038-6b31e7c9.webp" alt="처음 만든 이력서 백오피스 화면 (회사명&#183;상세 내용은 모자이크 처리)" loading="lazy"><figcaption>처음 만든 이력서 백오피스 화면 (회사명&#183;상세 내용은 모자이크 처리)</figcaption></figure>
+<hr>
+<p>개발하다보니 아직은 여기까지 진행이 되었고, 이 과정을 블로그에 기록, 공유하면 더 즐거울 것 같아 이렇게 블로그까지 개발하게 되었습니다.<br>AI가 바이브코딩을 해주니 제품이 정말 만족스럽게 빨리 나오네요 ㅎㅎ</p>
+<p>이번 글은 여기까지 작성하고 다음 포스팅에서 블로그 제작에 대한 이야기를 써보겠습니다.</p>
+
+          </div>
+          <div class="tags"><span>#고민</span></div>
+        </article>
+        <nav class="pager"><span></span><span></span></nav>
+        <footer class="site-foot">
+          <span>dante.log</span>
+          <span><a href="../../rss.xml">RSS</a> · <a href="../../sitemap.xml">Sitemap</a></span>
+        </footer>
+      </main>
+      <aside class="post-toc" aria-label="이 글의 목차"><div class="toc-title">이 글의 목차</div><nav id="tocNav"><a href="#sec-1" class="toc-link active">그래서 어떻게 만들까?</a><a href="#sec-2" class="toc-link">처음 만든 이력서 백오피스 구조</a></nav></aside>
+    </div>
+  </div>
+  <div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+    <img id="imgLightboxPic" src="" alt="">
+    <p id="imgLightboxCap"></p>
+  </div>
+
+  <script>
+    (function () {
+  var btn = document.getElementById('themeToggleBtn');
+  if (!btn) return;
+  function sync() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 밝게' : '☾ 어둡게';
+    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'paper' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('dante-blog-theme', next);
+    sync();
+  });
+})();
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('#tocNav .toc-link'));
+      if (links.length && ('IntersectionObserver' in window)) {
+        var map = new Map();
+        links.forEach(function (a) {
+          var id = (a.getAttribute('href') || '').slice(1);
+          var target = id ? document.getElementById(id) : null;
+          if (target) map.set(target, a);
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (a) { a.classList.remove('active'); });
+              var cur = map.get(entry.target);
+              if (cur) cur.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-18% 0px -70% 0px' });
+        map.forEach(function (_, el) { io.observe(el); });
+      }
+
+      document.querySelectorAll('.content pre').forEach(function (pre) {
+        var wrap = document.createElement('div');
+        wrap.className = 'code-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = '복사';
+        btn.addEventListener('click', function () {
+          var text = (pre.querySelector('code') || pre).innerText;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = '복사됨';
+              setTimeout(function () { btn.textContent = '복사'; }, 1600);
+            });
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      var lb = document.getElementById('imgLightbox');
+      var lbPic = document.getElementById('imgLightboxPic');
+      var lbCap = document.getElementById('imgLightboxCap');
+      if (lb) {
+        document.querySelectorAll('.content .post-figure img').forEach(function (img) {
+          img.style.cursor = 'zoom-in';
+          img.addEventListener('click', function () {
+            lbPic.src = img.currentSrc || img.src;
+            lbPic.alt = img.alt || '';
+            lbCap.textContent = img.alt || '';
+            lbCap.style.display = img.alt ? 'block' : 'none';
+            lb.hidden = false;
+          });
+        });
+        lb.addEventListener('click', function () { lb.hidden = true; });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+      }
+
+      document.querySelectorAll('[data-ba-card]').forEach(function (card) {
+        var range = card.querySelector('[data-ba-range]');
+        var after = card.querySelector('[data-ba-after]');
+        var divider = card.querySelector('[data-ba-divider]');
+        var stage = card.querySelector('[data-ba-stage]');
+        var side = card.querySelector('[data-ba-side]');
+        if (range && after && divider) {
+          var sync = function (v) {
+            after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+            divider.style.left = v + '%';
+          };
+          sync(range.value || 50);
+          range.addEventListener('input', function () { sync(range.value); });
+        }
+        card.querySelectorAll('[data-ba-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var mode = btn.getAttribute('data-ba-mode');
+            card.querySelectorAll('[data-ba-mode]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            if (stage) stage.style.display = mode === 'slider' ? 'block' : 'none';
+            if (side) side.classList.toggle('open', mode === 'side');
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-diag-card]').forEach(function (card) {
+        var exp = card.querySelector('[data-diag-explain]');
+        card.querySelectorAll('[data-diag-node]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            card.querySelectorAll('[data-diag-node]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            if (exp) {
+              exp.innerHTML = '';
+              var st = document.createElement('strong');
+              st.textContent = btn.getAttribute('data-dtitle') || '';
+              exp.appendChild(st);
+              exp.appendChild(document.createTextNode(btn.getAttribute('data-ddesc') || ''));
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

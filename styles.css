@@ -35,6 +35,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
   line-height: 1.78;
   font-size: 16px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   transition: background 0.16s ease, color 0.16s ease;
 }
 .site-nav {

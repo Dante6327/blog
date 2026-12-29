@@ -1,10 +1,10 @@
 ﻿{
-  "revision": 7,
-  "generatedAtUtc": "2026-12-29T04:51:12.122793Z",
+  "revision": 8,
+  "generatedAtUtc": "2026-12-29T07:57:53.18275Z",
   "baseUrl": "https://dante6327.github.io/blog",
   "siteTitle": "dante.log",
-  "postCount": 0,
-  "imageCount": 0,
+  "postCount": 1,
+  "imageCount": 2,
   "files": [
     {
       "path": ".nojekyll",
@@ -12,9 +12,24 @@
       "bytes": 3
     },
     {
+      "path": "assets/images/20261229073038-6b31e7c9.webp",
+      "sha256": "b0c8f4d173b3be931ded3194621f4a666e8c9a8d955313d15e395a4bb87b3a01",
+      "bytes": 27472
+    },
+    {
+      "path": "assets/images/20261229074850-8fc2a982.webp",
+      "sha256": "93127c77801b6661eb474ed865e232e519398ef9a2ee77b9c25db0e030124fef",
+      "bytes": 34256
+    },
+    {
       "path": "index.html",
-      "sha256": "63b251d8efc6bee0fa9c1aa5e7d71f6ac5d3f3416ff3d083a309d99f8921dd50",
-      "bytes": 8046
+      "sha256": "8d6689f6b5df1a6cbb988b4b18f811df26ae00cb2bcb0956ed94c6ed95289d72",
+      "bytes": 9195
+    },
+    {
+      "path": "posts/1/index.html",
+      "sha256": "9a664895495f68526da434a690f7873e85d391796e56f3e48db2c6dcdf817ccb",
+      "bytes": 19819
     },
     {
       "path": "robots.txt",
@@ -23,18 +38,18 @@
     },
     {
       "path": "rss.xml",
-      "sha256": "24a18d996ee380645f037f19fed9b78146afaf661542ab74110b8a3e71fb5113",
-      "bytes": 397
+      "sha256": "36157d9e50d15d60715d94caa76b7e4153d23bde9cf26c9d7c086ae40a8851d4",
+      "bytes": 740
     },
     {
       "path": "sitemap.xml",
-      "sha256": "f1bd4c55895e594707358f357b03fbd3101c7cd40085c4579d3c05accd83512b",
-      "bytes": 200
+      "sha256": "db34d62b963b64fe5d8ee5ec252d999955ccbf49fd15d4ed0cacd159c16233d4",
+      "bytes": 295
     },
     {
       "path": "styles.css",
-      "sha256": "bd8c050172e8b978fae919a3c6eea7f1d90e5ab5a61d8f9a51b845f187ccfff8",
-      "bytes": 18821
+      "sha256": "6cf4d29064853fe04413f52e3422278325d6605b59127d130baba82804d1d5fb",
+      "bytes": 18872
     }
   ]
 }
